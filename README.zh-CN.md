@@ -6,6 +6,10 @@
 
 独立开发的第三方应用，与 OpenAI 无隶属关系。界面跟随 macOS 语言偏好，支持简体中文和英文。
 
+**[下载最新正式版](https://github.com/libomeng/codex-queue/releases/latest)** · Apple 芯片 Mac，macOS 14+
+
+在 Assets 下下载以 `-arm64.zip` 结尾的文件。退出旧版，解压后将 Codex Queue.app 拖入「应用程序」。需安装 Codex CLI 并登录。应用仅使用本地临时签名，未经 Apple 公证，macOS 可能阻止打开。可同时下载 `SHA256SUMS.txt`，在下载目录运行 `shasum -a 256 -c SHA256SUMS.txt` 校验。
+
 ![任务队列中的执行状态和前置依赖](docs/images/queue-zh.png)
 
 [新建任务](docs/images/new-task-zh.png) · [等待额度恢复](docs/images/limits-zh.png)
@@ -66,6 +70,8 @@
 ## 自动检查
 
 [GitHub Actions](.github/workflows/test.yml) 在推送和提交拉取请求时使用 macOS 运行中英文测试并构建应用，无需提供 Codex 凭据或签名证书。
+
+每次推送到 `main` 后，可从 [Actions](https://github.com/libomeng/codex-queue/actions) 中对应运行的 Artifacts 下载测试包，保留 30 天。发布正式版时，先更新 Info.plist 的版本和构建号并合入主分支，再推送与版本一致的 `v主版本.次版本.补丁号` 标签。测试和打包通过后会自动发布 ZIP 和 SHA-256 校验文件。
 
 ## 许可证
 
