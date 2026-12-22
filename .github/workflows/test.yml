@@ -1,0 +1,24 @@
+name: macOS tests and build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check tools
+        run: |
+          swiftc --version
+          python3 --version
+          plutil -lint Info.plist
+      - name: Test in English and Simplified Chinese
+        run: ./test.sh
+      - name: Build and verify local signature
+        run: ./build.sh
